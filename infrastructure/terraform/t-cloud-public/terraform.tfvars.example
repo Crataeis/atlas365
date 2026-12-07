@@ -1,0 +1,49 @@
+# Copy to terraform.tfvars (git-ignored) and adjust. Secrets are not set here; pass them as
+# environment variables:
+#   export TF_VAR_registry_password=<GitLab deploy token with read_registry>
+#   export TF_VAR_tls_private_key="$(cat atlas365.example.nl.key)"
+# Cloud credentials: export OS_ACCESS_KEY=... OS_SECRET_KEY=... (or OS_USERNAME/OS_PASSWORD/OS_DOMAIN_NAME)
+
+region             = "eu-de"
+project_name       = "eu-de"
+availability_zones = ["eu-de-01", "eu-de-02"]
+
+domain_name     = "atlas365.example.nl"
+tls_certificate = <<-EOT
+  -----BEGIN CERTIFICATE-----
+  ...server certificate, then intermediates...
+  -----END CERTIFICATE-----
+EOT
+
+ssh_public_key = "ssh-ed25519 AAAA... admin@example"
+# ssh_allowed_cidrs = ["203.0.113.10/32"]   # optional: gives the server a public IP for SSH
+# allowed_client_cidrs = ["198.51.100.0/24"] # optional: only these addresses reach Atlas365
+
+image_repository  = "registry.gitlab.com/your-group/atlas365"
+image_tag         = "0123abcd"
+registry_server   = "registry.gitlab.com"
+registry_username = "atlas365-deploy"
+
+entra_tenant_id     = "00000000-0000-0000-0000-000000000000"
+entra_api_audience  = "api://00000000-0000-0000-0000-000000000000"
+entra_api_scope     = "api://00000000-0000-0000-0000-000000000000/access_as_user"
+entra_spa_client_id = "00000000-0000-0000-0000-000000000000"
+
+# Stage 1: deploy_app = false. Stage 2: download the RDS CA certificate, then:
+deploy_app = false
+# postgres_ca_certificate = <<-EOT
+#   -----BEGIN CERTIFICATE-----
+#   ...
+#   -----END CERTIFICATE-----
+# EOT
+
+# Document storage (OBS). By default Terraform creates the bucket and a storage IAM user
+# (needs the Security Administrator role). Optional:
+# storage_bucket_name            = "acme-atlas365-documents"   # globally unique
+# storage_version_retention_days = 30
+# With an existing user instead: storage_user_id = "<IAM user id>" and
+#   export TF_VAR_storage_access_key_id=... TF_VAR_storage_secret_access_key=...
+
+# Production sizing (defaults are a small single-zone setup):
+# postgres_high_availability = true
+# postgres_flavor            = "rds.pg.n1.large.2.ha"

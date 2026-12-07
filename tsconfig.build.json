@@ -1,0 +1,18 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/shared-types" },
+    { "path": "packages/configuration" },
+    { "path": "packages/security" },
+    { "path": "packages/database" },
+    { "path": "packages/ai-providers" },
+    { "path": "packages/mcp-client" },
+    { "path": "packages/source-connectors" },
+    { "path": "packages/ai-core" },
+    { "path": "packages/knowledge-engine" },
+    { "path": "packages/compliance-engine" },
+    { "path": "packages/intelligence-engine" },
+    { "path": "apps/api" },
+    { "path": "apps/worker" }
+  ]
+}

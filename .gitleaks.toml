@@ -1,0 +1,12 @@
+# Secret scanning configuration (used by the CI secret-detection job).
+# Test files contain deliberately fake credentials that exercise the redaction logic.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake credentials in automated tests"
+paths = [
+  '''packages/security/src/security\.test\.ts''',
+  '''apps/api/test/.*\.test\.ts''',
+  '''packages/ai-providers/src/.*\.test\.ts''',
+]

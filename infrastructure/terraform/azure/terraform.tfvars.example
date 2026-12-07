@@ -1,0 +1,28 @@
+# Copy to terraform.tfvars (git-ignored) and adjust. Secrets are not set here:
+#   export TF_VAR_registry_password=<GitLab deploy token with read_registry>
+location           = "westeurope"
+environment        = "production"
+deployer_ip_ranges = ["203.0.113.10/32"]
+
+image_repository  = "registry.gitlab.com/your-group/atlas365"
+image_tag         = "0123abcd"
+registry_server   = "registry.gitlab.com"
+registry_username = "atlas365-deploy"
+
+entra_tenant_id     = "00000000-0000-0000-0000-000000000000"
+entra_api_audience  = "api://00000000-0000-0000-0000-000000000000"
+entra_api_scope     = "api://00000000-0000-0000-0000-000000000000/access_as_user"
+entra_spa_client_id = "00000000-0000-0000-0000-000000000000"
+
+# Optional: restrict the web front end to your organisation's egress addresses.
+# web_allowed_ip_ranges = ["198.51.100.0/24"]
+
+# Optional Azure OpenAI (Entra ID only, private endpoint). Check model availability per region.
+# create_openai   = true
+# openai_location = "swedencentral"
+# openai_deployments = {
+#   "chat"       = { model_name = "<chat model>", model_version = "<version>", chat = true }
+#   "embeddings" = { model_name = "text-embedding-3-large", model_version = "1" }
+# }
+# Set to true only after your organisation approved sending prompts and retrieved content to it.
+# openai_data_processing_approved = false

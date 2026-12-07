@@ -1,0 +1,35 @@
+{
+  "name": "@atlas365/knowledge-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "@atlas365/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@atlas365/ai-providers": "*",
+    "@atlas365/database": "*",
+    "@atlas365/security": "*",
+    "@atlas365/shared-types": "*",
+    "@atlas365/source-connectors": "*",
+    "@aws-sdk/client-s3": "3.1166.0",
+    "mammoth": "^1.13.1",
+    "node-html-markdown": "^2.0.0",
+    "robots-parser": "^3.1.2",
+    "unpdf": "^2.2.3"
+  },
+  "devDependencies": {
+    "docx": "^9.16.2",
+    "pdf-lib": "^1.17.1"
+  }
+}

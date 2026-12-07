@@ -1,0 +1,35 @@
+{
+  "name": "@atlas365/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "@atlas365/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "drizzle"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "db:generate": "drizzle-kit generate",
+    "migrate": "node --env-file-if-exists=../../.env dist/migrate-cli.js",
+    "rotate-secrets": "node --env-file-if-exists=../../.env dist/rotate-secrets-cli.js"
+  },
+  "dependencies": {
+    "@atlas365/shared-types": "*",
+    "@electric-sql/pglite": "^0.6.1",
+    "@electric-sql/pglite-pgvector": "^0.1.1",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1",
+    "@atlas365/security": "*"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.15.6",
+    "drizzle-kit": "^0.31.11"
+  }
+}

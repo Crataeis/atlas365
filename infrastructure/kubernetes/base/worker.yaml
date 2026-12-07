@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atlas365-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: atlas365-worker }
+  template:
+    metadata:
+      labels: { app: atlas365-worker }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: worker
+          image: atlas365-worker:unset
+          envFrom:
+            - configMapRef: { name: atlas365-config }
+            - secretRef: { name: atlas365-secrets }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests: { cpu: 250m, memory: 512Mi }
+            limits: { memory: 1536Mi }
+          volumeMounts:
+            - { name: documents, mountPath: /data/storage }
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: documents
+          persistentVolumeClaim: { claimName: atlas365-documents }
+        - name: tmp
+          emptyDir: {}

@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+**/coverage
+.git
+.data
+.env
+.env.*
+!.env.example
+docs
+tests/ai-eval/results

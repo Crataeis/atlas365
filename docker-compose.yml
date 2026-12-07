@@ -1,0 +1,122 @@
+# Atlas365 local stack: PostgreSQL + pgvector, Redis, database migrations, API, worker and web.
+# First run:  npm run setup   (creates .env with generated secrets)
+# Start:      docker compose up --build
+# Open:       http://localhost:8080   (API docs: http://localhost:3000/api/docs)
+name: atlas365
+
+x-app-env: &app-env
+  NODE_ENV: ${NODE_ENV:-development}
+  ATLAS_ENVIRONMENT: ${ATLAS_ENVIRONMENT:-local}
+  DATABASE_DRIVER: postgres
+  DATABASE_URL: postgres://atlas365:${POSTGRES_PASSWORD:?run npm run setup}@postgres:5432/atlas365
+  REDIS_URL: redis://redis:6379
+  ATLAS_SECRETS_KEY: ${ATLAS_SECRETS_KEY:?run npm run setup}
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  MS_LEARN_MCP_ENDPOINT: ${MS_LEARN_MCP_ENDPOINT:-https://learn.microsoft.com/api/mcp}
+  OUTBOUND_PRIVATE_HOST_ALLOWLIST: ${OUTBOUND_PRIVATE_HOST_ALLOWLIST:-}
+  STORAGE_DIR: /data/storage
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: atlas365
+      POSTGRES_USER: atlas365
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run npm run setup}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U atlas365 -d atlas365']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    command: ['redis-server', '--appendonly', 'yes']
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile
+      target: migrate
+    environment:
+      <<: *app-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: 'no'
+
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile
+      target: api
+    environment:
+      <<: *app-env
+      AUTH_MODE: ${AUTH_MODE:-development}
+      DEV_AUTH_USER_NAME: ${DEV_AUTH_USER_NAME:-Local Developer}
+      DEV_AUTH_USER_EMAIL: ${DEV_AUTH_USER_EMAIL:-developer@localhost}
+      DEV_AUTH_ROLES: ${DEV_AUTH_ROLES:-Administrator}
+      ENTRA_TENANT_ID: ${ENTRA_TENANT_ID:-}
+      ENTRA_API_AUDIENCE: ${ENTRA_API_AUDIENCE:-}
+      ENTRA_API_SCOPE: ${ENTRA_API_SCOPE:-}
+      ENTRA_SPA_CLIENT_ID: ${ENTRA_SPA_CLIENT_ID:-}
+      DATABASE_MIGRATE_ON_START: 'false'
+      WEB_ORIGINS: ${WEB_ORIGINS:-http://localhost:8080}
+      TRUST_PROXY: '1' # one hop: the web container's nginx
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+      AZURE_OPENAI_AUTH: ${AZURE_OPENAI_AUTH:-api-key}
+      AZURE_OPENAI_DEPLOYMENT: ${AZURE_OPENAI_DEPLOYMENT:-}
+      AZURE_OPENAI_DATA_PROCESSING_APPROVED: ${AZURE_OPENAI_DATA_PROCESSING_APPROVED:-false}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+    volumes:
+      - document-storage:/data/storage
+    ports:
+      - '127.0.0.1:3000:3000'
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile
+      target: worker
+    environment:
+      <<: *app-env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    volumes:
+      - document-storage:/data/storage
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile
+      target: web
+    ports:
+      - '127.0.0.1:8080:8080'
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  redis-data:
+  document-storage:

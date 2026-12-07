@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atlas365-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: atlas365-api }
+  template:
+    metadata:
+      labels: { app: atlas365-api }
+    spec:
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: atlas365-api:unset
+          ports: [{ containerPort: 3000, name: http }]
+          envFrom:
+            - configMapRef: { name: atlas365-config }
+            - secretRef: { name: atlas365-secrets }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          readinessProbe:
+            httpGet: { path: /api/health/ready, port: http }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /api/health/live, port: http }
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 250m, memory: 512Mi }
+            limits: { memory: 1Gi }
+          volumeMounts:
+            - { name: documents, mountPath: /data/storage }
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: documents
+          persistentVolumeClaim: { claimName: atlas365-documents }
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+spec:
+  selector: { app: atlas365-api }
+  ports: [{ port: 3000, targetPort: http, name: http }]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: atlas365-api
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: { app: atlas365-api }

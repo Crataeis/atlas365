@@ -1,0 +1,13 @@
+# Original documents are shared by API and worker, so the volume must be ReadWriteMany
+# (e.g. Azure Files). Alternatively use S3-compatible storage: set STORAGE_DRIVER=s3 and the S3_*
+# settings, put AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY in atlas365-secrets, and remove this
+# claim and the documents volume mounts.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: atlas365-documents
+spec:
+  accessModes: [ReadWriteMany]
+  resources:
+    requests:
+      storage: 50Gi

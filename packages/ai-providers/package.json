@@ -1,0 +1,26 @@
+{
+  "name": "@atlas365/ai-providers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "@atlas365/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@atlas365/shared-types": "*",
+    "@atlas365/security": "*",
+    "@azure/identity": "^4.14.1",
+    "openai": "^7.71.0"
+  },
+  "devDependencies": {}
+}

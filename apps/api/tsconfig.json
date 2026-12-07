@@ -1,0 +1,51 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "tsBuildInfoFile": "dist/.tsbuildinfo",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
+    "types": ["node"]
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.spec.ts", "test"],
+  "references": [
+    {
+      "path": "../../packages/shared-types"
+    },
+    {
+      "path": "../../packages/configuration"
+    },
+    {
+      "path": "../../packages/security"
+    },
+    {
+      "path": "../../packages/database"
+    },
+    {
+      "path": "../../packages/ai-providers"
+    },
+    {
+      "path": "../../packages/mcp-client"
+    },
+    {
+      "path": "../../packages/source-connectors"
+    },
+    {
+      "path": "../../packages/ai-core"
+    },
+    {
+      "path": "../../packages/knowledge-engine"
+    },
+    {
+      "path": "../../packages/compliance-engine"
+    },
+    {
+      "path": "../../packages/intelligence-engine"
+    }
+  ]
+}

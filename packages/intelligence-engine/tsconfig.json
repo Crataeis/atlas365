@@ -1,0 +1,28 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "tsBuildInfoFile": "dist/.tsbuildinfo",
+    "types": ["node"]
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"],
+  "references": [
+    {
+      "path": "../ai-core"
+    },
+    {
+      "path": "../database"
+    },
+    {
+      "path": "../security"
+    },
+    {
+      "path": "../shared-types"
+    },
+    {
+      "path": "../mcp-client"
+    }
+  ]
+}

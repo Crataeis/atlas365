@@ -1,0 +1,1 @@
+ALTER TABLE "knowledge_sources" ADD COLUMN "allowed_roles" text[] DEFAULT '{}'::text[] NOT NULL;

@@ -1,0 +1,29 @@
+{
+  "name": "@atlas365/ai-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "@atlas365/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@atlas365/ai-providers": "*",
+    "@atlas365/source-connectors": "*",
+    "@atlas365/shared-types": "*",
+    "@atlas365/security": "*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@atlas365/database": "*"
+  }
+}

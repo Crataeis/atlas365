@@ -1,0 +1,23 @@
+{
+  "name": "@atlas365/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "node --env-file-if-exists=../../.env --watch-path=dist --enable-source-maps dist/main.js",
+    "start": "node --enable-source-maps dist/main.js"
+  },
+  "dependencies": {
+    "@atlas365/compliance-engine": "*",
+    "@atlas365/configuration": "*",
+    "@atlas365/database": "*",
+    "@atlas365/intelligence-engine": "*",
+    "@atlas365/knowledge-engine": "*",
+    "@atlas365/mcp-client": "*",
+    "@atlas365/security": "*",
+    "bullmq": "^6.7.12",
+    "ioredis": "^6.1.1",
+    "pino": "^10.4.0"
+  }
+}

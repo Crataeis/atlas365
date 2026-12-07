@@ -1,0 +1,24 @@
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+.env
+.env.*
+!.env.example
+.data/
+*.log
+.DS_Store
+.vite/
+apps/web/dist/
+tests/ai-eval/results/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+*.tfplan
+.trivycache/
+sbom-*.cdx.json

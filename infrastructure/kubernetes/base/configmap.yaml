@@ -1,0 +1,24 @@
+# Non-secret configuration. Secrets (ATLAS_SECRETS_KEY, DATABASE_URL, REDIS_URL, provider keys)
+# come from the Secret "atlas365-secrets", created from your secret manager (Key Vault CSI driver,
+# Infisical operator or External Secrets) — never committed.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: atlas365-config
+data:
+  NODE_ENV: production
+  ATLAS_ENVIRONMENT: production
+  AUTH_MODE: entra
+  LOG_LEVEL: info
+  DATABASE_DRIVER: postgres
+  DATABASE_SSL: 'true'
+  DATABASE_MIGRATE_ON_START: 'false'
+  TRUST_PROXY: '2' # hops: ingress controller + web nginx (adjust to your ingress)
+  STORAGE_DIR: /data/storage
+  MS_LEARN_MCP_ENDPOINT: https://learn.microsoft.com/api/mcp
+  # Set per environment:
+  WEB_ORIGINS: https://atlas365.example.com
+  ENTRA_TENANT_ID: 00000000-0000-0000-0000-000000000000
+  ENTRA_API_AUDIENCE: api://atlas365-api
+  ENTRA_API_SCOPE: api://atlas365-api/access_as_user
+  ENTRA_SPA_CLIENT_ID: 00000000-0000-0000-0000-000000000000

@@ -1,0 +1,29 @@
+# Run before each rollout (e.g. as a Helm/Argo pre-sync hook or a pipeline step).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: atlas365-migrate
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: migrate
+          image: atlas365-migrate:unset
+          envFrom:
+            - configMapRef: { name: atlas365-config }
+            - secretRef: { name: atlas365-secrets }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { memory: 512Mi }

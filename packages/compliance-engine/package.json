@@ -1,0 +1,26 @@
+{
+  "name": "@atlas365/compliance-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "@atlas365/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@atlas365/database": "*",
+    "@atlas365/knowledge-engine": "*",
+    "@atlas365/shared-types": "*",
+    "csv-parse": "^7.0.3",
+    "zod": "^4.6.7"
+  }
+}
